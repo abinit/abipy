@@ -99,7 +99,7 @@ def parse_file_with_header(filepath: PathLike) -> pd.DataFrame:
             sbuf.write(line)
 
     sbuf.seek(0)
-    df = pd.read_csv(sbuf, delim_whitespace=True, names=names)
+    df = pd.read_csv(sbuf, sep=r"\s+", names=names)
     sbuf.close()
     return df
 
